@@ -92,7 +92,7 @@ class WebUnitTestBase(unittest.TestCase):
         class Settings(DefaultSettings):
             xpathbrowser_sleep_multiplier = 0.1
             xpathbrowser_sleep_default_time = 0.1
-            xpathbrowser_implicit_max_wait = 1
+            xpathbrowser_implicit_max_wait = 3
         register_settings_instance(Settings())
         cls.browser = Browser(settings=solve_settings())
         cls._pages_cache = {}

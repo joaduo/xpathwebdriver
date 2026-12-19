@@ -222,6 +222,16 @@ class XpathBrowser:
         driver = self.driver
         self.log.d('Fetching page at {url!r}'.format(url=url))
         driver.get(url)
+        # chromedriver may return after an unrelated in-flight navigation
+        # (e.g. a form submission) instead of the requested page; retry
+        # until the browser settles on `url`.
+        for _ in range(5):
+            if self.Url.are_equal(url, self.current_url):
+                break
+            self.log.d('For {url!r} we got {current!r}. Retrying get_url.'
+                       .format(url=url, current=self.current_url))
+            time.sleep(0.2)
+            driver.get(url)
         # Errors
         msg = 'Couldn\'t load page at {url!r}'.format(url=url)
         if condition and not self.wait_condition(condition):

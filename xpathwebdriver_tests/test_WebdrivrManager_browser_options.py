@@ -129,6 +129,22 @@ class TestBrowserOptions(unittest.TestCase):
         options = self.manager._create_browser_options('Chrome')
         self.assertIn('--headless', options.arguments)
 
+    @patch('xpathwebdriver.webdriver_manager.webdriver.Chrome')
+    def test_new_webdriver_headless_without_profile(self, mock_chrome):
+        """webdriver_headless must apply options even without a profile dir."""
+        self.manager.global_settings.set('webdriver_headless', True)
+        self.manager._new_webdriver('Chrome', level=1, context_name='default')
+        _, kwargs = mock_chrome.call_args
+        self.assertIn('options', kwargs)
+        self.assertIn('--headless', kwargs['options'].arguments)
+
+    @patch('xpathwebdriver.webdriver_manager.webdriver.Chrome')
+    def test_new_webdriver_no_options_by_default(self, mock_chrome):
+        """No options are passed when neither headless nor profile are set."""
+        self.manager._new_webdriver('Chrome', level=1, context_name='default')
+        _, kwargs = mock_chrome.call_args
+        self.assertNotIn('options', kwargs)
+
 
 if __name__ == "__main__":
     unittest.main()

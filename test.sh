@@ -17,4 +17,6 @@ fi
 
 pushd "$SCRIPT_DIR" > /dev/null
     $PYTHON "$@"
+    status=$?
 popd > /dev/null
+exit $status

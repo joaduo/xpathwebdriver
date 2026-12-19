@@ -152,7 +152,7 @@ class WebdriverManager(XpathWdBase):
 
     def _new_webdriver(self, browser, level, context_name, args=None, kwargs=None):
         args = args or []
-        kwargs = kwargs or self.global_settings.get('webdriver_browser_kwargs', {})
+        kwargs = dict(kwargs or self.global_settings.get('webdriver_browser_kwargs', {}))
         browser = self.expand_browser_name(browser)
         # Setup display before creating the browser
         self.start_display()
@@ -170,11 +170,12 @@ class WebdriverManager(XpathWdBase):
                 self._context_name_level[context_name] = level
         if not shared:
             # Remove PhantomJS support (deprecated in Selenium 4)
-            if browser == 'Firefox' or browser == 'Chrome':
-                profile_dir = self.global_settings.get('webdriver_browser_profile',
-                                              self.global_settings.get('webdriver_firefox_profile'))
-                if profile_dir and not args and 'options' not in kwargs:
-                    kwargs['options'] = self._create_browser_options(browser, profile_dir)
+            profile_dir = self.global_settings.get('webdriver_browser_profile',
+                                          self.global_settings.get('webdriver_firefox_profile'))
+            headless = self.global_settings.get('webdriver_headless')
+            if ((profile_dir or headless) and browser != 'Remote'
+            and not args and 'options' not in kwargs):
+                kwargs['options'] = self._create_browser_options(browser, profile_dir)
             driver = getattr(webdriver, browser)(*args, **kwargs)
         if self.global_settings.get('webdriver_window_size'):
             h,w = self.global_settings.get('webdriver_window_size')
