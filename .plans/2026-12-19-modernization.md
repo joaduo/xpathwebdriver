@@ -1,7 +1,20 @@
 # Plan: Modernización de `xpathwebdriver` — release 2.1.1
 
 Fecha: 2026-12-19
-Estado: propuesto (pendiente de aprobación)
+Estado: implementado (5 commits en master; publicación a PyPI pendiente —
+la hará el usuario manualmente). Verificado localmente: suite completa verde
+en macOS con Chrome real, wheel/sdist OK, smoke test del entry point.
+
+Notas de implementación (desvíos menores del plan original):
+- `uv_build` no soporta flat layout por defecto → se usó
+  `[tool.uv.build-backend] module-root = "."` (sin reestructurar a src/).
+- `license-files = ["LICENSE"]` (PEP 639) necesario para que el sdist/wheel
+  incluyan el LICENSE.
+- Fixes extra encontrados durante la implementación: `test.sh` enmascaraba
+  el exit code de python (el CI nunca podía fallar por tests rotos) y
+  `webdriver_browser_kwargs` default `{}` se mutaba entre instancias.
+- Flake de tests diagnosticado: race de chromedriver con navegaciones
+  client-side (form submit) → `get_url()` ahora verifica y reintenta.
 
 Renovación del packaging (`setup.py`/`requirements*.txt` → `pyproject.toml` +
 `uv`), fix de un bug de headless, modernización del workflow de GitHub Actions,
