@@ -22,6 +22,9 @@ class TestBrowserOptions(unittest.TestCase):
     def setUp(self):
         """Set up test settings and manager instance."""
         self.settings = DefaultSettings()
+        # Keep tests hermetic: CI exports XPATHWD_WEBDRIVER_HEADLESS=True,
+        # which would leak into DefaultSettings via env vars.
+        self.settings.webdriver_headless = False
         register_settings_instance(self.settings)
         self.manager = WebdriverManager()
 
