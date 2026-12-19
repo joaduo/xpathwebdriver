@@ -1,11 +1,27 @@
-on: [workflow_dispatch, push]
+name: tests
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
 jobs:
-  run_ci_tests:
-    runs-on: ubuntu-22.04
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.10", "3.11", "3.12", "3.13"]
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-      - name: basic testing
-        shell: bash
-        run: |
-          ./run_gh_ci.sh
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v10
+      - name: Install Python ${{ matrix.python }}
+        run: uv python install ${{ matrix.python }}
+      - name: Sync dependencies
+        run: uv sync --locked --python ${{ matrix.python }}
+      - name: Install image comparison tools
+        run: sudo apt-get update && sudo apt-get install -y imagemagick findimagedupes
+      - name: Run tests
+        env:
+          XPATHWD_WEBDRIVER_HEADLESS: "True"
+        run: ./run_tests.sh
