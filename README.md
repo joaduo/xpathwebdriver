@@ -2,6 +2,7 @@
 
 
 [![.github/workflows/xpwd_ci.yml](https://github.com/joaduo/xpathwebdriver/actions/workflows/xpwd_ci.yml/badge.svg)](https://github.com/joaduo/xpathwebdriver/actions/workflows/xpwd_ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/xpathwebdriver)](https://pypi.org/project/xpathwebdriver/)
 
 A python wrapper for interacting with Selenium through XPath and CSS selectors.
 You can now use XPaths like `//div/text()`:
@@ -46,8 +47,7 @@ Also adds:
 You can opt to use Chromium to simplify installation:
 
     sudo apt-get install -y python3-pip imagemagick findimagedupes tightvncserver xserver-xephyr xvfb unzip chromium-browser
-    # chromium-chromedriver (from 22.04 and on you no longer need to install this package, seems it's obsolete and comes with chromium itself)
-    sudo pip3 install xpathwebdriver Pillow ipython
+    sudo pip3 install 'xpathwebdriver[images,shell]'
 
 You can quickly test it running:
 
@@ -63,13 +63,15 @@ pip install xpathwebdriver
 
 1. Install xpathwebdriver using pip.
 2. Install google chrome.
-3. Download chromedriver for your Chrome version and install it in your path.
-   https://chromedriver.chromium.org/downloads
-4. That generally should work on a modern Linux System (not tested but should also work on other oses).
+3. That generally should work on a modern Linux System (not tested but should also work on other oses).
+   `selenium>=4.6` includes *selenium-manager*, which downloads the matching
+   driver automatically — no manual chromedriver install needed.
    Try example in section below
-5. For image comparison install `pip install Pillow`,  `findimagedupes` and `imagemagick` packages for your OS. (they are not automatically installed to keep basic requirements low)
+4. For image comparison install `pip install 'xpathwebdriver[images]'` plus the
+   `findimagedupes` and `imagemagick` OS packages (they are not installed
+   automatically to keep basic requirements low).
    On ubuntu: `sudo apt install imagemagick findimagedupes`
-6. For interactive shell install `pip install ipython`
+5. For interactive shell install `pip install 'xpathwebdriver[shell]'`
 
 Check "Installing Selenium" section for other browsers and details.
 
@@ -99,7 +101,7 @@ for idx, elem in enumerate(browser.select_css('.result__title')):
 
 ## IPython interactive shell
 
-First install ipython `pip install ipython` (not installed to keep basic requirements low)
+First install the shell extra `pip install 'xpathwebdriver[shell]'` (ipython is not installed to keep basic requirements low)
 Run the `xpathshell` in your terminal, and you should see something like:
 
 See [xpathwebdriver/simple_shell.py](xpathwebdriver/simple_shell.py) for the interactive shell implementation.
