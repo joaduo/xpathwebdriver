@@ -2,6 +2,7 @@
 local_install.sh
 upload_juju.sh
 venv
+.venv/
 
 
 # Byte-compiled / optimized / DLL files

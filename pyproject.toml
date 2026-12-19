@@ -1,0 +1,52 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[project]
+name = "xpathwebdriver"
+version = "2.1.1"
+description = "Selenium/webdriver wrapper for XPath and CSS selection"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Joaquin Duo", email = "joaduo@gmail.com"}]
+dependencies = [
+    "selenium>=4.6",
+    "parsel>=1.6",
+    "pyvirtualdisplay>=0.2.1",
+]
+keywords = ["testing", "automation", "web", "unittest", "webdriver",
+            "selenium", "xpath", "css"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://github.com/joaduo/xpathwebdriver"
+Issues = "https://github.com/joaduo/xpathwebdriver/issues"
+
+[project.scripts]
+xpathshell = "xpathwebdriver.simple_shell:main"
+
+[project.optional-dependencies]
+images = ["Pillow>=9"]
+shell = ["ipython>=8"]
+
+[tool.uv.build-backend]
+module-root = "."
+
+[dependency-groups]
+dev = [
+    "bottle>=0.12.19",
+    "Pillow>=9",
+]
